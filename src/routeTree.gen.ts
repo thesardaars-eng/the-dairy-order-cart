@@ -10,33 +10,174 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as OrderRouteImport } from './routes/order'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ShopRouteImport } from './routes/shop'
+import { Route as TheMilkRouteImport } from './routes/the-milk'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
+import { Route as ApiPublicOrdersRouteImport } from './routes/api/public/orders'
+import { Route as ApiPublicProductsIndexRouteImport } from './routes/api/public/products.index'
+import { Route as ApiPublicProductsIdRouteImport } from './routes/api/public/products.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderRoute = OrderRouteImport.update({
+  id: '/order',
+  path: '/order',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TheMilkRoute = TheMilkRouteImport.update({
+  id: '/the-milk',
+  path: '/the-milk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
+  id: '/api/public/contact',
+  path: '/api/public/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicOrdersRoute = ApiPublicOrdersRouteImport.update({
+  id: '/api/public/orders',
+  path: '/api/public/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicProductsIndexRoute = ApiPublicProductsIndexRouteImport.update({
+  id: '/api/public/products/',
+  path: '/api/public/products/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicProductsIdRoute = ApiPublicProductsIdRouteImport.update({
+  id: '/api/public/products/$id',
+  path: '/api/public/products/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/order': typeof OrderRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/shop': typeof ShopRoute
+  '/the-milk': typeof TheMilkRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/api/public/contact': typeof ApiPublicContactRoute
+  '/api/public/orders': typeof ApiPublicOrdersRoute
+  '/api/public/products/$id': typeof ApiPublicProductsIdRoute
+  '/api/public/products/': typeof ApiPublicProductsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/order': typeof OrderRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/shop': typeof ShopRoute
+  '/the-milk': typeof TheMilkRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/api/public/contact': typeof ApiPublicContactRoute
+  '/api/public/orders': typeof ApiPublicOrdersRoute
+  '/api/public/products/$id': typeof ApiPublicProductsIdRoute
+  '/api/public/products': typeof ApiPublicProductsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/order': typeof OrderRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/shop': typeof ShopRoute
+  '/the-milk': typeof TheMilkRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/api/public/contact': typeof ApiPublicContactRoute
+  '/api/public/orders': typeof ApiPublicOrdersRoute
+  '/api/public/products/$id': typeof ApiPublicProductsIdRoute
+  '/api/public/products/': typeof ApiPublicProductsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/order'
+    | '/reset-password'
+    | '/shop'
+    | '/the-milk'
+    | '/admin'
+    | '/api/public/contact'
+    | '/api/public/orders'
+    | '/api/public/products/$id'
+    | '/api/public/products/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/order'
+    | '/reset-password'
+    | '/shop'
+    | '/the-milk'
+    | '/admin'
+    | '/api/public/contact'
+    | '/api/public/orders'
+    | '/api/public/products/$id'
+    | '/api/public/products'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/order'
+    | '/reset-password'
+    | '/shop'
+    | '/the-milk'
+    | '/_authenticated/admin'
+    | '/api/public/contact'
+    | '/api/public/orders'
+    | '/api/public/products/$id'
+    | '/api/public/products/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  OrderRoute: typeof OrderRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  ShopRoute: typeof ShopRoute
+  TheMilkRoute: typeof TheMilkRoute
+  ApiPublicContactRoute: typeof ApiPublicContactRoute
+  ApiPublicOrdersRoute: typeof ApiPublicOrdersRoute
+  ApiPublicProductsIdRoute: typeof ApiPublicProductsIdRoute
+  ApiPublicProductsIndexRoute: typeof ApiPublicProductsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +189,109 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order': {
+      id: '/order'
+      path: '/order'
+      fullPath: '/order'
+      preLoaderRoute: typeof OrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/the-milk': {
+      id: '/the-milk'
+      path: '/the-milk'
+      fullPath: '/the-milk'
+      preLoaderRoute: typeof TheMilkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/contact': {
+      id: '/api/public/contact'
+      path: '/api/public/contact'
+      fullPath: '/api/public/contact'
+      preLoaderRoute: typeof ApiPublicContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/orders': {
+      id: '/api/public/orders'
+      path: '/api/public/orders'
+      fullPath: '/api/public/orders'
+      preLoaderRoute: typeof ApiPublicOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/products/': {
+      id: '/api/public/products/'
+      path: '/api/public/products'
+      fullPath: '/api/public/products/'
+      preLoaderRoute: typeof ApiPublicProductsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/products/$id': {
+      id: '/api/public/products/$id'
+      path: '/api/public/products/$id'
+      fullPath: '/api/public/products/$id'
+      preLoaderRoute: typeof ApiPublicProductsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  OrderRoute: OrderRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  ShopRoute: ShopRoute,
+  TheMilkRoute: TheMilkRoute,
+  ApiPublicContactRoute: ApiPublicContactRoute,
+  ApiPublicOrdersRoute: ApiPublicOrdersRoute,
+  ApiPublicProductsIdRoute: ApiPublicProductsIdRoute,
+  ApiPublicProductsIndexRoute: ApiPublicProductsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

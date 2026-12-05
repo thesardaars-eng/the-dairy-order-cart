@@ -30,6 +30,18 @@
  */
 
 @theme inline {
+  --font-display: "Playfair Display", "Noto Nastaliq Urdu", Georgia, serif;
+  --font-sans: "Inter", "Noto Nastaliq Urdu", ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-cream: var(--cream);
+  --color-milk: var(--milk);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-charcoal: var(--charcoal);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-bloom: var(--shadow-bloom);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,39 +85,54 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
+  --radius: 0.5rem;
+  /* Brand: forest green #1A3622, cream #F9F6F0, gold #D4AF37, charcoal #1C1C1C */
+  --forest: oklch(0.305 0.06 152);
+  --forest-deep: oklch(0.235 0.05 152);
+  --cream: oklch(0.975 0.008 85);
+  --milk: oklch(0.99 0.008 90);
+  --gold: oklch(0.765 0.135 90);
+  --gold-deep: oklch(0.5 0.1 85);
+  --charcoal: oklch(0.225 0 0);
+
+  --background: var(--cream);
+  --foreground: var(--charcoal);
+  --card: oklch(0.992 0.005 85);
+  --card-foreground: var(--charcoal);
+  --popover: oklch(0.992 0.005 85);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--forest);
+  --primary-foreground: var(--cream);
+  --secondary: oklch(0.945 0.014 85);
+  --secondary-foreground: var(--forest);
+  --muted: oklch(0.945 0.014 85);
+  --muted-foreground: oklch(0.42 0.015 120);
+  --accent: var(--gold);
+  --accent-foreground: var(--charcoal);
+  --destructive: oklch(0.52 0.2 27);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
+  --border: oklch(0.885 0.02 85);
+  --input: oklch(0.82 0.025 85);
+  --ring: var(--gold-deep);
+  --chart-1: var(--forest);
+  --chart-2: var(--gold);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --sidebar: var(--cream);
+  --sidebar-foreground: var(--charcoal);
+  --sidebar-primary: var(--forest);
+  --sidebar-primary-foreground: var(--cream);
+  --sidebar-accent: oklch(0.945 0.014 85);
+  --sidebar-accent-foreground: var(--forest);
+  --sidebar-border: oklch(0.885 0.02 85);
+  --sidebar-ring: var(--gold-deep);
+
+  --gradient-gold: linear-gradient(135deg, oklch(0.84 0.12 92), var(--gold) 45%, oklch(0.66 0.12 80));
+  --gradient-forest: linear-gradient(180deg, var(--forest) 0%, var(--forest-deep) 100%);
+  --shadow-soft: 0 8px 30px -14px color-mix(in oklab, var(--forest) 35%, transparent);
+  --shadow-bloom: 0 28px 60px -24px color-mix(in oklab, var(--forest) 55%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--gold) 35%, transparent);
 }
 
 .dark {
@@ -152,5 +179,66 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold-deep);
+    outline-offset: 2px;
+  }
+}
+
+/* Urdu: Nastaliq needs tall lines so stacked letters never touch, and no letter-spacing. */
+html[dir="rtl"] body,
+html[dir="rtl"] body * {
+  font-family: var(--font-urdu);
+  line-height: 2.2 !important;
+  letter-spacing: 0 !important;
+}
+html[dir="rtl"] body .keep-latin,
+html[dir="rtl"] body .keep-latin * {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.5 !important;
+}
+
+@utility bg-gradient-gold {
+  background-image: var(--gradient-gold);
+}
+@utility bg-gradient-forest {
+  background-image: var(--gradient-forest);
+}
+@utility text-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+@utility hairline-gold {
+  height: 1px;
+  background-image: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
