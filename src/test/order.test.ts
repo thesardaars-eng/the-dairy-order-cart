@@ -45,9 +45,9 @@ describe("order validation", () => {
 describe("WhatsApp order", () => {
   it("lists each item and the total, addressed to the shop number", () => {
     const text = buildOrderMessage([
-      { name: "Fresh Cow Milk", unit: "1 litre", price: 260, quantity: 2 },
+      { name: "Fresh Buffalo Milk", unit: "1 litre", price: 260, quantity: 2 },
     ]);
-    expect(text).toContain("2 x Fresh Cow Milk (1 litre) = Rs. 520");
+    expect(text).toContain("2 x Fresh Buffalo Milk (1 litre) = Rs. 520");
     expect(text).toContain("Total: Rs. 520");
     const link = whatsappLink(PHONES[0]?.intl ?? "", text);
     expect(link.startsWith("https://wa.me/923141850913?text=Hello%2C%20I%20would%20like%20to%20order")).toBe(true);

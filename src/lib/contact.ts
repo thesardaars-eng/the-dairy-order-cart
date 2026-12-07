@@ -28,4 +28,7 @@ export function whatsappLink(intl: string, text: string): string {
   return `https://wa.me/${intl}?text=${encodeURIComponent(text)}`;
 }
 
+export const REGULAR_DELIVERY_WHATSAPP_TEXT =
+  "Hello, I would like regular doorstep delivery of milk and yogurt from The Dairy Co.";
+
 export const GENERAL_WHATSAPP_TEXT = "Hello, I would like to order from The Dairy Co.";

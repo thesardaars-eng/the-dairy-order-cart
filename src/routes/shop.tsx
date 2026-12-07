@@ -8,7 +8,7 @@ import { productsQuery } from "@/lib/queries";
 
 const TITLE = "Shop | The Dairy Co.";
 const DESCRIPTION =
-  "Order fresh cow milk, yogurt, butter, desi ghee, paneer, cream, khoya and lassi from The Dairy Co. in Islamabad.";
+  "Order fresh buffalo milk, yogurt, butter, desi ghee, paneer, cream, khoya and lassi from The Dairy Co. in Islamabad.";
 
 export const Route = createFileRoute("/shop")({
   loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery),

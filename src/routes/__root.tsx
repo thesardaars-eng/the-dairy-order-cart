@@ -91,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Pure farm-fresh cow milk, yogurt, butter, desi ghee and paneer, delivered to your door in Islamabad.",
+          "Pure, high-fat buffalo milk, yogurt, butter, desi ghee and paneer, delivered to your door in Islamabad.",
       },
       { name: "author", content: "The Dairy Co." },
       { name: "theme-color", content: "#1A3622" },
@@ -100,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Pure farm-fresh cow milk, yogurt, butter, desi ghee and paneer, delivered to your door in Islamabad.",
+          "Pure, high-fat buffalo milk, yogurt, butter, desi ghee and paneer, delivered to your door in Islamabad.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
