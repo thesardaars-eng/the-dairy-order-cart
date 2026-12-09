@@ -27,6 +27,7 @@ export function SiteFooter() {
           <ul className="mt-5 space-y-3 text-sm">
             <li><Link to="/" className="transition-colors hover:text-gold">{t.nav.home}</Link></li>
             <li><Link to="/the-milk" className="transition-colors hover:text-gold">{t.nav.milk}</Link></li>
+            <li><Link to="/neeli-ravi" className="transition-colors hover:text-gold">{t.article.footerLink}</Link></li>
             <li><Link to="/shop" className="transition-colors hover:text-gold">{t.nav.shop}</Link></li>
             <li><Link to="/order" className="transition-colors hover:text-gold">{t.nav.order}</Link></li>
             <li><Link to="/admin" className="text-cream/60 transition-colors hover:text-gold">{t.footer.owner}</Link></li>

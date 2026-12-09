@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check } from "lucide-react";
-import storyCow from "@/assets/story-cow.jpg.asset.json";
+import { ArrowRight, Check } from "lucide-react";
+import neeliRavi from "@/assets/neeli-ravi.jpg.asset.json";
 import storyDelivery from "@/assets/story-delivery.jpg.asset.json";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
@@ -9,7 +9,7 @@ import { useI18n } from "@/lib/i18n";
 
 const TITLE = "The Milk | The Dairy Co.";
 const DESCRIPTION =
-  "Our story and our process: pasture-raised cows, gentle milking, rapid chilling and same-day farm-to-home delivery in Islamabad.";
+  "Our story and our process: high-fat buffalo milk from the farms of Mandi Bahauddin, laboratory tested and delivered to your door in Islamabad.";
 
 export const Route = createFileRoute("/the-milk")({
   head: () => ({
@@ -36,8 +36,8 @@ function TheMilk() {
         <Reveal>
           <div className="relative">
             <img
-              src={storyCow.url}
-              alt="A dairy cow standing in a green pasture in morning light"
+              src={neeliRavi.url}
+              alt={t.article.imageAlt}
               width={960}
               height={1200}
               fetchPriority="high"
@@ -54,6 +54,12 @@ function TheMilk() {
               <p key={p}>{p}</p>
             ))}
           </div>
+          <Button asChild variant="outlineForest" size="pill" className="mt-8">
+            <Link to="/neeli-ravi">
+              {t.article.teaserCta}
+              <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
+            </Link>
+          </Button>
         </Reveal>
       </section>
 

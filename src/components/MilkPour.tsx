@@ -119,7 +119,7 @@ export function MilkPour() {
     >
       <div
         className={cn(
-          "mx-auto grid max-w-6xl items-center gap-6 px-5 md:grid-cols-2 md:gap-12",
+          "mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-6 px-5 md:grid-cols-2 md:gap-12",
           still ? "py-24" : "sticky top-0 h-screen grid-rows-[auto_minmax(0,1fr)] py-24 md:grid-rows-1",
         )}
       >

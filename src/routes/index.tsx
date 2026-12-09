@@ -1,9 +1,11 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, MapPin, MessageCircle, Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import heroPoster from "@/assets/hero.jpg.asset.json";
-import heroVideo from "@/assets/hero.mp4.asset.json";
+import { ArrowDown, ArrowRight, CalendarClock, MapPin, MessageCircle, Milk, Truck } from "lucide-react";
+import heroPoster from "@/assets/hero-buffalo.jpg.asset.json";
+import neeliRavi from "@/assets/neeli-ravi.jpg.asset.json";
+import shopCorner from "@/assets/shop-corner.jpg.asset.json";
+import shopEntrance from "@/assets/shop-entrance.jpg.asset.json";
+import shopSign from "@/assets/shop-sign.jpg.asset.json";
 import { MilkPour } from "@/components/MilkPour";
 import { PhoneList } from "@/components/PhoneList";
 import { ProductCard } from "@/components/ProductCard";
@@ -15,14 +17,15 @@ import {
   MAP_EMBED_URL,
   MAP_LINK_URL,
   PRIMARY_WHATSAPP,
+  REGULAR_DELIVERY_WHATSAPP_TEXT,
   whatsappLink,
 } from "@/lib/contact";
 import { useI18n } from "@/lib/i18n";
 import { productsQuery } from "@/lib/queries";
 
-const TITLE = "The Dairy Co. | Fresh cow milk delivered in Islamabad";
+const TITLE = "The Dairy Co. | Fresh buffalo milk delivered in Islamabad";
 const DESCRIPTION =
-  "From the cow, fresh to your glass. Pure milk, yogurt, butter, desi ghee and paneer from The Dairy Co., F-10 Markaz, Islamabad.";
+  "From the buffalo, fresh to your glass. Laboratory tested, high-fat milk from Mandi Bahauddin, plus yogurt, butter, desi ghee and paneer. Free delivery within 2 km of F-10 Markaz, Islamabad.";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery),
@@ -53,51 +56,16 @@ function HomeError({ error }: ErrorComponentProps) {
 
 function Hero() {
   const { t } = useI18n();
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(true);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      videoRef.current?.pause();
-      setPlaying(false);
-    }
-  }, []);
-
-  const togglePlay = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.paused) {
-      void v.play();
-      setPlaying(true);
-    } else {
-      v.pause();
-      setPlaying(false);
-    }
-  };
-
   return (
     <section className="relative isolate flex min-h-svh items-end overflow-hidden bg-forest-deep text-cream">
       <img
         src={heroPoster.url}
         alt=""
         fetchPriority="high"
-        width={1600}
-        height={900}
+        width={1792}
+        height={1008}
         className="absolute inset-0 -z-20 size-full object-cover"
       />
-      <video
-        ref={videoRef}
-        autoPlay
-        muted
-        loop
-        playsInline
-        poster={heroPoster.url}
-        aria-hidden="true"
-        tabIndex={-1}
-        className="absolute inset-0 -z-20 size-full object-cover"
-      >
-        <source src={heroVideo.url} type="video/mp4" />
-      </video>
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-linear-to-t from-forest-deep via-forest-deep/55 to-forest-deep/35"
@@ -141,21 +109,24 @@ function Hero() {
         </div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-6 mx-auto flex max-w-6xl items-center justify-between px-5">
+      <div className="absolute inset-x-0 bottom-6 mx-auto flex max-w-6xl items-center px-5">
         <span className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-cream/70">
           <ArrowDown className="size-3.5 motion-safe:animate-bounce" aria-hidden="true" />
           {t.hero.scroll}
         </span>
-        <button
-          type="button"
-          onClick={togglePlay}
-          aria-label={playing ? t.hero.pause : t.hero.play}
-          className="inline-flex size-10 items-center justify-center rounded-full border border-cream/40 text-cream backdrop-blur-sm transition-all hover:scale-105 hover:bg-cream hover:text-forest"
-        >
-          {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
-        </button>
       </div>
     </section>
+  );
+}
+
+const DELIVERY_ICONS = [Truck, CalendarClock, Milk];
+
+function Icon({ i }: { i: number }) {
+  const C = DELIVERY_ICONS[i] ?? Truck;
+  return (
+    <span className="inline-flex size-12 items-center justify-center rounded-full border border-gold text-gold">
+      <C className="size-5" aria-hidden="true" />
+    </span>
   );
 }
 
@@ -209,6 +180,68 @@ function Index() {
         </ul>
       </section>
 
+      <section className="bg-gradient-forest text-cream" aria-labelledby="delivery-title">
+        <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <Reveal>
+              <p className="text-eyebrow text-gold">{t.delivery.eyebrow}</p>
+              <h2 id="delivery-title" className="mt-3 text-3xl font-medium md:text-5xl rtl:text-2xl rtl:md:text-4xl">
+                {t.delivery.title}
+              </h2>
+              <p className="mt-3 max-w-xl text-cream/80">{t.delivery.sub}</p>
+            </Reveal>
+            <Button asChild variant="gold" size="pill">
+              <a
+                href={whatsappLink(PRIMARY_WHATSAPP, REGULAR_DELIVERY_WHATSAPP_TEXT)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle aria-hidden="true" />
+                {t.delivery.cta}
+              </a>
+            </Button>
+          </div>
+          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+            {t.delivery.items.map((item, i) => (
+              <li key={item.title}>
+                <Reveal delay={i * 0.1} className="h-full rounded-xl border border-gold/35 bg-cream/5 p-7">
+                  <Icon i={i} />
+                  <h3 className="mt-5 text-2xl">{item.title}</h3>
+                  <p className="mt-2 text-cream/75">{item.body}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:py-28">
+        <Reveal>
+          <div className="relative">
+            <img
+              src={neeliRavi.url}
+              alt={t.article.imageAlt}
+              width={960}
+              height={1200}
+              loading="lazy"
+              className="aspect-[4/5] w-full rounded-xl object-cover shadow-bloom"
+            />
+            <div aria-hidden="true" className="absolute -bottom-4 -end-4 -z-10 size-full rounded-xl border border-gold" />
+          </div>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="text-eyebrow text-gold-deep">{t.article.teaserEyebrow}</p>
+          <h2 className="mt-3 text-3xl font-medium text-forest md:text-5xl rtl:text-2xl rtl:md:text-4xl">{t.article.title}</h2>
+          <p className="mt-5 text-lg text-muted-foreground">{t.article.teaserBody}</p>
+          <Button asChild variant="forest" size="xl" className="mt-8">
+            <Link to="/neeli-ravi">
+              {t.article.teaserCta}
+              <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
+            </Link>
+          </Button>
+        </Reveal>
+      </section>
+
       <section className="bg-secondary py-20 md:py-28" aria-labelledby="store-title">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[0.9fr_1.1fr] md:gap-12">
           <Reveal className="flex flex-col justify-center">
@@ -245,6 +278,32 @@ function Index() {
             </div>
           </Reveal>
         </div>
+        <Reveal className="mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-4 px-5 md:mt-12 md:gap-6">
+          <img
+            src={shopCorner.url}
+            alt={t.store.photos.corner}
+            width={1600}
+            height={2000}
+            loading="lazy"
+            className="aspect-[4/5] w-full rounded-xl object-cover shadow-soft"
+          />
+          <img
+            src={shopSign.url}
+            alt={t.store.photos.sign}
+            width={1600}
+            height={1280}
+            loading="lazy"
+            className="aspect-[4/5] w-full rounded-xl object-cover shadow-soft"
+          />
+          <img
+            src={shopEntrance.url}
+            alt={t.store.photos.entrance}
+            width={2000}
+            height={684}
+            loading="lazy"
+            className="col-span-2 aspect-[2000/684] w-full rounded-xl object-cover shadow-soft"
+          />
+        </Reveal>
       </section>
 
       <section className="bg-gradient-forest text-cream">

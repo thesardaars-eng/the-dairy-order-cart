@@ -109,6 +109,7 @@ export const en = {
     teaserEyebrow: "Know the breed",
     teaserBody: "Five white markings, pale eyes and some of the richest milk in the world. Meet Punjab's most famous buffalo.",
     teaserCta: "Read about the Neeli Ravi",
+    footerLink: "Neeli Ravi buffalo",
     sections: [
       {
         title: "Where it comes from",
@@ -387,6 +388,7 @@ export const ur: Dictionary = {
     teaserEyebrow: "نسل کو جانیں",
     teaserBody: "پانچ سفید نشان، ہلکی آنکھیں اور دنیا کے بھرپور ترین دودھ میں سے ایک۔ پنجاب کی سب سے مشہور بھینس سے ملیں۔",
     teaserCta: "نیلی راوی کے بارے میں پڑھیں",
+    footerLink: "نیلی راوی بھینس",
     sections: [
       {
         title: "یہ کہاں سے آئی",
