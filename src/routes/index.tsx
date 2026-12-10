@@ -1,7 +1,9 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, CalendarClock, MapPin, MessageCircle, Milk, Truck } from "lucide-react";
+import { ArrowDown, ArrowRight, CalendarClock, MapPin, MessageCircle, Milk, Pause, Play, Truck } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import heroPoster from "@/assets/hero-buffalo.jpg.asset.json";
+import heroVideo from "@/assets/hero-buffalo.mp4.asset.json";
 import neeliRavi from "@/assets/neeli-ravi.jpg.asset.json";
 import shopCorner from "@/assets/shop-corner.jpg.asset.json";
 import shopEntrance from "@/assets/shop-entrance.jpg.asset.json";
@@ -56,6 +58,28 @@ function HomeError({ error }: ErrorComponentProps) {
 
 function Hero() {
   const { t } = useI18n();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(true);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      videoRef.current?.pause();
+      setPlaying(false);
+    }
+  }, []);
+
+  const togglePlay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      void v.play();
+      setPlaying(true);
+    } else {
+      v.pause();
+      setPlaying(false);
+    }
+  };
+
   return (
     <section className="relative isolate flex min-h-svh items-end overflow-hidden bg-forest-deep text-cream">
       <img
@@ -66,6 +90,19 @@ function Hero() {
         height={1008}
         className="absolute inset-0 -z-20 size-full object-cover"
       />
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        loop
+        playsInline
+        poster={heroPoster.url}
+        aria-hidden="true"
+        tabIndex={-1}
+        className="absolute inset-0 -z-20 size-full object-cover"
+      >
+        <source src={heroVideo.url} type="video/mp4" />
+      </video>
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-linear-to-t from-forest-deep via-forest-deep/55 to-forest-deep/35"
@@ -109,11 +146,19 @@ function Hero() {
         </div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-6 mx-auto flex max-w-6xl items-center px-5">
+      <div className="absolute inset-x-0 bottom-6 mx-auto flex max-w-6xl items-center justify-between px-5">
         <span className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-cream/70">
           <ArrowDown className="size-3.5 motion-safe:animate-bounce" aria-hidden="true" />
           {t.hero.scroll}
         </span>
+        <button
+          type="button"
+          onClick={togglePlay}
+          aria-label={playing ? t.hero.pause : t.hero.play}
+          className="inline-flex size-10 items-center justify-center rounded-full border border-cream/40 text-cream backdrop-blur-sm transition-all hover:scale-105 hover:bg-cream hover:text-forest"
+        >
+          {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
+        </button>
       </div>
     </section>
   );
